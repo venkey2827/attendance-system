@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;font-family:Poppins;height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#4e73df,#1cc88a);color:white;">
+
+<div style="background:rgba(255,255,255,0.15);padding:30px;border-radius:20px;backdrop-filter:blur(15px);width:320px;text-align:center;">
+  <h2>Student Login</h2>
+  <input type="email" id="email" placeholder="Email" style="width:100%;padding:10px;margin:10px 0;border-radius:10px;border:none;">
+  <input type="password" id="password" placeholder="Password" style="width:100%;padding:10px;margin:10px 0;border-radius:10px;border:none;">
+  <button onclick="studentLogin()" style="width:100%;padding:10px;border:none;border-radius:10px;background:white;color:#4e73df;font-weight:600;">Login</button>
+  <p style="margin-top:15px;">New User? <a href="student-register.html" style="color:white;font-weight:600;">Register</a></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBwrlO6qgF46nry9gqM4tfPePQYl5vx9gc",
+  authDomain: "attendance-system-eae01.firebaseapp.com",
+  projectId: "attendance-system-eae01",
+  storageBucket: "attendance-system-eae01.firebasestorage.app",
+  messagingSenderId: "440484130804",
+  appId: "1:440484130804:web:f699877aa3d5933d2953a1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.studentLogin = async function() {
+  const email = email.value;
+  const password = password.value;
+
+  try {
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+
+    const docSnap = await getDoc(doc(db, "users", user.uid));
+    if (docSnap.exists() && docSnap.data().role === "student") {
+      alert("Login Successful ✅");
+    } else {
+      alert("Access Denied!");
+    }
+  } catch (error) {
+    alert(error.message);
+  }
+};
+</script>
+
+</body>
+</html>

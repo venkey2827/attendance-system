@@ -14,23 +14,36 @@
 
         <div class="button-container">
 
-            <a href="student_login.php" class="circle-btn">
+            <button class="circle-btn" onclick="goStudent()">
                 <i class="fas fa-user-graduate"></i>
                 <span>Student Login</span>
-            </a>
+            </button>
 
-            <a href="teacher_login.php" class="circle-btn">
+            <button class="circle-btn" onclick="goTeacher()">
                 <i class="fas fa-chalkboard-teacher"></i>
                 <span>Teacher Login</span>
-            </a>
+            </button>
 
-            <a href="classes.php" class="circle-btn">
+            <button class="circle-btn" onclick="goClasses()">
                 <i class="fas fa-book"></i>
                 <span>Classes</span>
             </a>
 
         </div>
     </div>
+    <script>
+    function goStudent() {
+      window.location.href = "studentLogin.html";
+      console.log("Redirect to StudentLogin page");
+    }
+
+    function goTeacher() {
+      window.location.href = "teacherLogin.html";
+    }
+    function goClasses(){
+        window.location.href = "classes.html";
+    }
+  </script>
 
 </body>
 </html>
