@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f4f7ff;
+            border-radius: 10px;
+        }
+
+        .student-info div {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1;
+            margin: 0 10px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .card.green { background: #28a745; }
+        .card.orange { background: #fd7e14; }
+        .card.red { background: #dc3545; }
+
+        .card h2 {
+            font-size: 28px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table thead {
+            background: #1e3c72;
+            color: white;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .btn {
+            display: block;
+            width: 200px;
+            margin: 25px auto 0;
+            padding: 12px;
+            text-align: center;
+            background: #1e3c72;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #16305a;
+        }
+
+        @media(max-width: 768px) {
+            .cards {
+                flex-direction: column;
+            }
+
+            .card {
+                margin: 10px 0;
+            }
+
+            .student-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Student Attendance Dashboard</h1>
+
+        <div class="student-info">
+            <div>Name: Venkatesh Madigonde</div>
+            <div>College ID: RGUKT2026CSE01</div>
+            <div>Branch: CSE - 1st Year</div>
+        </div>
+
+        <div class="cards">
+            <div class="card green">
+                <h2>85%</h2>
+                <p>Overall Attendance</p>
+            </div>
+
+            <div class="card orange">
+                <h2>75%</h2>
+                <p>Minimum Required</p>
+            </div>
+
+            <div class="card red">
+                <h2>5</h2>
+                <p>Classes Missed</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Total Classes</th>
+                    <th>Attended</th>
+                    <th>Missed</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Mathematics</td>
+                    <td>40</td>
+                    <td>36</td>
+                    <td>4</td>
+                    <td>90%</td>
+                </tr>
+
+                <tr>
+                    <td>Physics</td>
+                    <td>38</td>
+                    <td>30</td>
+                    <td>8</td>
+                    <td>79%</td>
+                </tr>
+
+                <tr>
+                    <td>Programming in C</td>
+                    <td>42</td>
+                    <td>37</td>
+                    <td>5</td>
+                    <td>88%</td>
+                </tr>
+
+                <tr>
+                    <td>English</td>
+                    <td>35</td>
+                    <td>28</td>
+                    <td>7</td>
+                    <td>80%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="#" class="btn">Download Report</a>
+
+    </div>
+
+</body>
+</html>
